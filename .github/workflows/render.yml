@@ -105,9 +105,9 @@ jobs:
       max-parallel: 20
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -183,6 +183,14 @@ jobs:
           pattern: chunk-*
           merge-multiple: true
           path: chunks
+
+      # ffmpeg was dropped from the runner image; Remotion ships its own copy but
+      # the stitcher needs the CLI on PATH.
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
 
       - name: Concatenate chunks
         run: |
