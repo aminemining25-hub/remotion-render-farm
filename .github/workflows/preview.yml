@@ -70,8 +70,9 @@ jobs:
             process.exit(1);
           }
           const frame = parseInt(process.env.FRAME, 10) || 0;
-          // the still must exist inside the composition's duration
-          props.durationInFrames = Math.max(Number(props.durationInFrames) || 0, frame + 1, 30);
+          // The frame must exist inside the composition's duration, but keep the
+          // default 300 so intro/outro animations are not clamped mid-way.
+          props.durationInFrames = Math.max(Number(props.durationInFrames) || 300, frame + 1);
           fs.writeFileSync('props.json', JSON.stringify(props));
           console.log('props: ' + JSON.stringify(props));
           JS

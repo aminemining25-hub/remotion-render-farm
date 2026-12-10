@@ -35,6 +35,9 @@ gh workflow run preview.yml            # one PNG, ~60-90 s
 ./scripts/render.sh --duration 300 --chunks 4
 ```
 
+> On this phone there is no `/usr/bin/env`, so call the scripts as
+> `bash scripts/render.sh ...` / `bash scripts/preview.sh ...`.
+
 `scripts/render.sh` prints the run URL, watches the jobs, downloads
 `out/video-<run>.mp4`, and every render also lands in
 **Releases** as a permanent download link.

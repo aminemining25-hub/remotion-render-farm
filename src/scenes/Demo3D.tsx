@@ -60,7 +60,7 @@ const Satellites: React.FC<{frame: number; accent: string; seed: number}> = ({fr
             position={[Math.cos(angle) * radius, Math.sin(angle * 1.6 + seed) * 0.7, Math.sin(angle) * radius]}
           >
             <sphereGeometry args={[size, 24, 24]} />
-            <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={2.2} roughness={0.5} />
+            <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={1} roughness={0.5} />
           </mesh>
         );
       })}
@@ -206,7 +206,7 @@ export const Demo3D: React.FC<Demo3DProps> = ({title, subtitle, accent, backgrou
 
         <Core frame={frame} accent={accent} seed={seed} />
         <Satellites frame={frame} accent={accent} seed={seed} />
-        <gridHelper args={[26, 52, '#2a2a3a', '#16161f']} position={[0, -2.4, 0]} />
+        <gridHelper args={[26, 52, '#3a4a66', '#1d2636']} position={[0, -2.4, 0]} />
       </ThreeCanvas>
 
       <Overlay title={title} subtitle={subtitle} accent={accent} format={format} />
