@@ -204,8 +204,15 @@ export const Demo3D: React.FC<Demo3DProps> = ({title, subtitle, accent, backgrou
         <pointLight position={[-4, -1, 3]} intensity={60} color={accent} distance={22} decay={2} />
         <pointLight position={[4, 2, -4]} intensity={40} color="#ff4d9d" distance={22} decay={2} />
 
-        <Core frame={frame} accent={accent} seed={seed} />
-        <Satellites frame={frame} accent={accent} seed={seed} />
+        {/* In portrait the headline sits in the lower third, so lift the object
+            out of its way. */}
+        <group
+          position={[0, format === 'portrait' ? 1.15 : format === 'square' ? 0.55 : 0, 0]}
+          scale={format === 'landscape' ? 1 : 0.92}
+        >
+          <Core frame={frame} accent={accent} seed={seed} />
+          <Satellites frame={frame} accent={accent} seed={seed} />
+        </group>
         <gridHelper args={[26, 52, '#3a4a66', '#1d2636']} position={[0, -2.4, 0]} />
       </ThreeCanvas>
 
