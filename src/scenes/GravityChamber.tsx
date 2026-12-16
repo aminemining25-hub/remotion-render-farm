@@ -96,6 +96,7 @@ const Hud: React.FC<{durationInFrames: number; fps: number}> = ({durationInFrame
   const {height} = useVideoConfig();
   const sec = frame / fps;
   const beat = beats.find((b) => sec >= b.start && sec < b.end) ?? beats[beats.length - 1];
+  const titleTop = sec >= 27 && sec < 34 ? height * 0.62 : height * 0.145;
   const color = sec < 5 ? '#40d8ff' : sec < 10 ? '#ffc84a' : sec < 15 ? '#ff9248' : sec < 27 ? '#ff567e' : '#c06bff';
   const progress = frame / Math.max(1, durationInFrames - 1);
   const caption = beat.line;
@@ -104,7 +105,7 @@ const Hud: React.FC<{durationInFrames: number; fps: number}> = ({durationInFrame
       <div style={{fontSize: 26, fontWeight: 900, letterSpacing: 4, color: '#c8d8ef'}}>PIP <span style={{color}}>TRAINING LAB</span></div>
       <div style={{fontSize: 36, fontWeight: 900, color, textShadow: `0 0 20px ${color}`}}>{beat.g}</div>
     </div>
-    <div style={{position: 'absolute', top: height * 0.145, left: 45, right: 45, textAlign: 'center', textShadow: '0 3px 14px #000'}}>
+    <div style={{position: 'absolute', top: titleTop, left: 45, right: 45, textAlign: 'center', textShadow: '0 3px 14px #000'}}>
       <div style={{fontSize: 58, fontWeight: 1000, letterSpacing: 1}}>{beat.title}</div>
       <div style={{fontSize: 31, marginTop: 12, color: '#d9e4f2'}}>{caption}</div>
     </div>
