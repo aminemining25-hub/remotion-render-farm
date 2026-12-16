@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Demo3D} from './scenes/Demo3D';
 import {defaultDemo3DProps, FORMATS} from './scenes/props';
 import {GravityChamber} from './scenes/GravityChamber';
+import {GravityChamberStyle} from './scenes/GravityChamberStyle';
 
 /**
  * calculateMetadata lets the workflow drive length / fps / aspect ratio through
@@ -42,6 +43,15 @@ export const RemotionRoot: React.FC = () => {
       height={FORMATS.portrait.height}
       defaultProps={{durationInFrames: 1200, fps: 30}}
       calculateMetadata={computeMetadata}
+    />
+    <Composition
+      id="GravityChamberStyle"
+      component={GravityChamberStyle}
+      durationInFrames={240}
+      fps={24}
+      width={FORMATS.portrait.width}
+      height={FORMATS.portrait.height}
+      defaultProps={{durationInFrames: 240, fps: 24}}
     />
     </>
   );

@@ -113,6 +113,15 @@ On arm64 Android this works but is slow — that's the point of the farm.
 - **Assets** — put images/audio/`.glb` in `public/`, load with
   `staticFile('name.png')` or `useLoader(GLTFLoader, staticFile('model.glb'))`.
 
+### Stickman cartoon shorts
+
+`GravityChamberStyle` is the reusable portrait style composition: an illustrated
+room, heavy inked stick figures with expressive faces, fast action beats and
+large phone-readable captions. Add future episodes as compositions in
+`src/scenes/` and dispatch them through the same GitHub Actions render workflow.
+The first example story and beat map live in
+`stories/gravity-chamber-style-script.md`.
+
 ### Determinism checklist
 
 Chunks are rendered by *different machines*, so anything time- or
