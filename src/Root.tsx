@@ -5,6 +5,7 @@ import {defaultDemo3DProps, FORMATS} from './scenes/props';
 import {GravityChamber} from './scenes/GravityChamber';
 import {GravityChamberStyle} from './scenes/GravityChamberStyle';
 import {GravityStory} from './scenes/GravityStory';
+import {KoaFirstFire} from './scenes/KoaFirstFire';
 
 /**
  * calculateMetadata lets the workflow drive length / fps / aspect ratio through
@@ -62,6 +63,16 @@ export const RemotionRoot: React.FC = () => {
       width={FORMATS.portrait.width}
       height={FORMATS.portrait.height}
       defaultProps={{durationInFrames: 1296, fps: 24}}
+    />
+    <Composition
+      id="KoaFirstFire"
+      component={KoaFirstFire}
+      durationInFrames={1440}
+      fps={24}
+      width={FORMATS.portrait.width}
+      height={FORMATS.portrait.height}
+      defaultProps={{durationInFrames: 1440, fps: 24}}
+      calculateMetadata={computeMetadata}
     />
     </>
   );
