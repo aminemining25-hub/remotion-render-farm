@@ -122,6 +122,10 @@ large phone-readable captions. Add future episodes as compositions in
 The first example story and beat map live in
 `stories/gravity-chamber-style-script.md`.
 
+The voiced longer-form example is `GravityStory`, with its original script in
+`stories/milo-gravity-story-script.md`; it uses the same illustrated stickman
+visual language with a new 3D world, character arc, and rendered narration.
+
 ### Determinism checklist
 
 Chunks are rendered by *different machines*, so anything time- or
