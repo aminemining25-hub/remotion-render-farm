@@ -91,7 +91,7 @@ const Stickman: React.FC<{x: number; baseY: number; scale: number; pose: Pose; t
   </g>;
 };
 
-const Caption: React.FC<{headline: string; sub?: string; y?: number}> = ({headline,sub,y=1610}) => <g textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" paintOrder="stroke" stroke="#11131d" strokeLinejoin="round">
+const Caption: React.FC<{headline: string; sub?: string; y?: number}> = ({headline,sub,y=1780}) => <g textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" paintOrder="stroke" stroke="#11131d" strokeLinejoin="round">
   <text x="540" y={y} fill="#fffaf2" strokeWidth="22" fontSize="76" fontWeight="1000" letterSpacing="2">{headline}</text>
   {sub&&<text x="540" y={y+64} fill="#dbeaff" strokeWidth="12" fontSize="38" fontWeight="800">{sub}</text>}
 </g>;
@@ -101,7 +101,7 @@ export const GravityChamberStyle: React.FC<{durationInFrames: number; fps: numbe
   const {width,height} = useVideoConfig();
   const time = frame/fps;
   const phase = time < 2.1 ? 0 : time < 4 ? 1 : time < 6.4 ? 2 : time < 8.35 ? 3 : 4;
-  const gravity = ['1G','5G','10G','10G','20G'][phase];
+  const gravity = phase===0 ? (time<0.7?'1G':time<1.4?'2G':'5G') : ['','5G','10G','10G','20G'][phase];
   const jumpT = ease((time-6.4)/1.95);
   const launchT = ease((time-8.35)/1.65);
   const isRun = phase===2;
@@ -109,12 +109,12 @@ export const GravityChamberStyle: React.FC<{durationInFrames: number; fps: numbe
   const x = isRun ? mix(300,770,ease((time-4)/2.4)) : 540;
   const baseY = phase===1 ? 1425 : phase===2 ? 1380 : phase===3 ? mix(1400,1055,jumpT) : phase===4 ? mix(1055,1390,launchT) : 1380;
   const pose: Pose = phase===2?'run':phase===3?'jump':phase===4?(time<8.8?'impact':'strain'):phase===1?'strain':'idle';
-  const red = phase===1 && time>2.8 || phase===4;
+  const red = time>2.8;
   const scale = phase===0 ? 1.02 : phase===1 ? 1.12 : phase===2 ? 1.08 : 1.1;
   const speed = interpolate(time,[4,4.5,6.4],[12,30,30],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const jumpM = phase===3 ? Math.round(interpolate(time,[6.4,7.35,8.35],[1,12,12],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})) : 12;
-  const headline = phase===0?'ONE GRAVITY. EASY.':phase===1?'5G. STILL STANDING.':phase===2?'SPEED TEST!':phase===3?'JUMP TEST!':'20G! CEILING WINS.';
-  const sub = phase===2?`${Math.round(speed)} m/s` : phase===3?`${jumpM} m HIGH` : phase===4?'LANDING TEST: TOMORROW':'PIP’S GRAVITY TRAINING';
+  const headline = phase===0 ? (time<0.7?'ONE G. EASY.':time<1.4?'TWO G. HEAVIER.':'FIVE G!') : phase===1?'5G. STILL STANDING.':phase===2?'SPEED TEST!':phase===3?'JUMP TEST!':'20G! CEILING WINS.';
+  const sub = phase===2?`${Math.round(speed)} m/s` : phase===3?`${jumpM} m HIGH` : phase===4?'LANDING TEST: TOMORROW':phase===0?(time<0.7?'PIP BEGINS TRAINING':time<1.4?'THE CHAMBER CLIMBS':'PIP BRACES'):'PIP’S GRAVITY TRAINING';
   const cameraScale = phase===2?1.04:phase===3?1.02:1;
   const cameraY = phase===3?mix(0,-35,jumpT):phase===4?mix(-35,0,launchT):0;
   return <AbsoluteFill style={{background:'#101a30'}}>
@@ -131,8 +131,8 @@ export const GravityChamberStyle: React.FC<{durationInFrames: number; fps: numbe
       {/* simple diegetic gravity sign */}
       <g transform="translate(70 110)"><rect width="220" height="82" rx="18" fill="#111a2b" stroke={phase>=4?'#ff6e6e':'#8aa0b8'} strokeWidth="8"/><text x="110" y="57" textAnchor="middle" fill="#fff3dd" fontFamily="Arial" fontSize="42" fontWeight="900">{gravity}</text></g>
       <Caption headline={headline} sub={sub}/>
-      {frame<18&&<text x="540" y="198" textAnchor="middle" fill="#fff4d9" stroke="#10131d" strokeWidth="13" paintOrder="stroke" fontFamily="Arial" fontSize="43" fontWeight="900">CAN PIP HANDLE 20G?</text>}
-      {phase===4&&time>9.45&&<text x="540" y="1792" textAnchor="middle" fill="#ffdb90" stroke="#10131d" strokeWidth="11" paintOrder="stroke" fontFamily="Arial" fontSize="34" fontWeight="900">FICTIONAL CARTOON TEST RESULTS</text>}
+      {frame<72&&<text x="540" y="198" textAnchor="middle" fill="#fff4d9" stroke="#10131d" strokeWidth="13" paintOrder="stroke" fontFamily="Arial" fontSize="48" fontWeight="900">CAN PIP HANDLE 20G?</text>}
+      {phase===4&&time>9.45&&<text x="540" y="1900" textAnchor="middle" fill="#ffdb90" stroke="#10131d" strokeWidth="11" fontFamily="Arial" fontSize="30" fontWeight="900">FICTIONAL CARTOON TEST RESULTS</text>}
     </svg>
   </AbsoluteFill>;
 };
