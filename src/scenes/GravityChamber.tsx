@@ -65,9 +65,10 @@ const Chamber: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
   const isSquat = sec >= 5 && sec < 10;
   const isStrain = sec >= 10 && sec < 15;
   const jumpHeight = sec >= 21 && sec < 27 ? interpolate(sec, [21, 22.5, 25.5, 27], [0, 12, 12, 0]) : sec >= 27 && sec < 34 ? interpolate(sec, [27, 29, 32, 34], [0, 28, 28, 0]) : 0;
-  // Chamber height is a stylized scale: six displayed metres per world unit.
-  // Cap Pip's head at the padded roof during the 20G ceiling-bonk beat.
-  const visualJumpHeight = Math.min(jumpHeight / 6, 3.25);
+  // Chamber height is a stylized scale: about eighteen displayed metres per
+  // world unit, keeping the full stickman visible in the portrait camera.
+  // Cap the 20G jump at the padded roof for a readable ceiling-bonk gag.
+  const visualJumpHeight = Math.min(jumpHeight / 18, 1.5);
   const speed = isRun ? interpolate(sec, [15, 17, 20.5], [12, 30, 30]) : 0;
   const x = isRun ? interpolate(sec, [15, 21], [-1.5, 1.5]) : 0;
   const pose = isJump ? 'jump' : isRun ? 'run' : isSquat ? 'squat' : isStrain ? 'strain' : 'stand';
@@ -83,10 +84,10 @@ const Chamber: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
     {[-3.6, -2.4, -1.2, 0, 1.2, 2.4, 3.6].map((px) => <mesh key={px} position={[px, 0, 1]}><boxGeometry args={[0.025, 0.015, 3]} /><meshBasicMaterial color="#61708a" /></mesh>)}
     <mesh position={[0, 0, 2.7]}><boxGeometry args={[8.3, 0.12, 0.15]} /><meshStandardMaterial color="#1c2740" /></mesh>
     <Stickman x={x} y={visualJumpHeight} pose={pose} glow={glow} frame={frame} />
-    {isJump && [1, 2, 4, 8, 12, 20, 28].map((h) => <mesh key={h} position={[3.25, h / 6, 0.2]}><boxGeometry args={[0.42, 0.018, 0.05]} /><meshBasicMaterial color={h <= jumpHeight ? glow : '#64738b'} /></mesh>)}
+    {isJump && [1, 2, 4, 8, 12, 20, 28].map((h) => <mesh key={h} position={[3.25, h / 18, 0.2]}><boxGeometry args={[0.42, 0.018, 0.05]} /><meshBasicMaterial color={h <= jumpHeight ? glow : '#64738b'} /></mesh>)}
     {isRun && <mesh position={[0, 0.16, 0.1]}><boxGeometry args={[speed / 8, 0.08, 0.08]} /><meshBasicMaterial color={glow} /></mesh>}
     {isJump && jumpHeight > 4 && <mesh position={[0, jumpHeight, -0.1]}><torusGeometry args={[0.65, 0.035, 8, 32]} /><meshBasicMaterial color={glow} /></mesh>}
-    {sec >= 27 && sec < 34 && <mesh position={[0, 5.1, -0.4]}><boxGeometry args={[8.3, 0.18, 2]} /><meshStandardMaterial color="#c04d5f" emissive="#a62651" emissiveIntensity={0.18} /></mesh>}
+    {sec >= 27 && sec < 34 && <mesh position={[0, 3.25, -0.4]}><boxGeometry args={[8.3, 0.18, 2]} /><meshStandardMaterial color="#c04d5f" emissive="#a62651" emissiveIntensity={0.18} /></mesh>}
   </>;
 };
 
