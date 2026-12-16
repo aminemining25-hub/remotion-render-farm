@@ -131,8 +131,8 @@ export const GravityChamberStyle: React.FC<{durationInFrames: number; fps: numbe
       {/* simple diegetic gravity sign */}
       <g transform="translate(70 110)"><rect width="220" height="82" rx="18" fill="#111a2b" stroke={phase>=4?'#ff6e6e':'#8aa0b8'} strokeWidth="8"/><text x="110" y="57" textAnchor="middle" fill="#fff3dd" fontFamily="Arial" fontSize="42" fontWeight="900">{gravity}</text></g>
       <Caption headline={headline} sub={sub}/>
-      {frame<72&&<text x="540" y="198" textAnchor="middle" fill="#fff4d9" stroke="#10131d" strokeWidth="13" paintOrder="stroke" fontFamily="Arial" fontSize="48" fontWeight="900">CAN PIP HANDLE 20G?</text>}
-      {phase===4&&time>9.45&&<text x="540" y="1900" textAnchor="middle" fill="#ffdb90" stroke="#10131d" strokeWidth="11" fontFamily="Arial" fontSize="30" fontWeight="900">FICTIONAL CARTOON TEST RESULTS</text>}
+      {frame<72&&<text x="540" y="245" textAnchor="middle" fill="#fff4d9" stroke="#10131d" strokeWidth="13" paintOrder="stroke" fontFamily="Arial" fontSize="48" fontWeight="900">CAN PIP HANDLE 20G?</text>}
+      {phase===4&&time>9.45&&<text x="540" y="270" textAnchor="middle" fill="#ffdb90" stroke="#10131d" strokeWidth="11" paintOrder="stroke" fontFamily="Arial" fontSize="30" fontWeight="900">FICTIONAL CARTOON TEST</text>}
     </svg>
   </AbsoluteFill>;
 };
