@@ -431,13 +431,16 @@ const Scene: React.FC<{i: number}> = ({i}) => {
               <circle cx={200} cy={500} r={240} fill="#ffcf7a" opacity={0.28} />
             </g>
           )}
-          {/* torch held in the raised hand: hand is at (155, 579) */}
-          <g transform="translate(155 579)">
-            <path d="M 0 8 L 4 110" stroke="#5b4630" strokeWidth={9} strokeLinecap="round" />
-            <path d={`M 2 6 Q ${-8 - Math.sin(t * 7) * 4} -12 2 ${-30 - Math.sin(t * 5) * 5} Q ${14 + Math.sin(t * 8) * 4} -10 2 6 Z`} fill="#f2a33c" />
-            <path d={`M 2 4 Q ${-3 - Math.sin(t * 9) * 2} -6 2 ${-16 - Math.sin(t * 6) * 4} Q ${8 + Math.sin(t * 7) * 2} -4 2 4 Z`} fill="#ffd76a" />
-          </g>
           <Stick x={180} y={720} s={0.72} expr="determined" arm="up" look={1} />
+          {/* torch held in the raised hand (155, 579), tilted outward so the flame clears the head */}
+          <g transform="translate(155 579)">
+            <path d="M 0 6 L -18 -74" stroke="#5b4630" strokeWidth={9} strokeLinecap="round" />
+            <g transform="translate(-18 -74)">
+              <path d={`M 0 6 Q ${-10 - Math.sin(t * 7) * 4} -12 0 ${-34 - Math.sin(t * 5) * 5} Q ${12 + Math.sin(t * 8) * 4} -10 0 6 Z`} fill="#f2a33c" />
+              <path d={`M 0 4 Q ${-5 - Math.sin(t * 9) * 2} -6 0 ${-18 - Math.sin(t * 6) * 4} Q ${6 + Math.sin(t * 7) * 2} -4 0 4 Z`} fill="#ffd76a" />
+              <circle r={46} fill="#f2a33c" opacity={0.14} />
+            </g>
+          </g>
           <Stick x={390} y={690} s={0.5} expr="scared" look={-1} tavi />
           <Wolf x={455 - smooth(0, 3, t) * 35} y={688} s={0.78} facing={-1} opaque={0.9} />
         </g>
