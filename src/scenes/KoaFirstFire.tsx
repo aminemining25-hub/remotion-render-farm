@@ -411,14 +411,14 @@ const Scene: React.FC<{i: number}> = ({i}) => {
             <circle cx={270} cy={560} r={120} fill="#ffe3a8" opacity={0.3} />
           </g>
           <Stick x={170} y={720} s={0.72} expr={t < 2.6 ? 'determined' : 'relieved'} arm="hold" />
-          {/* flint + straw */}
-          <path d="M 250 660 L 290 640" stroke="#6b7280" strokeWidth={10} strokeLinecap="round" />
-          <path d="M 230 668 Q 250 640 280 650" stroke="#b08d4a" strokeWidth={7} fill="none" />
+          {/* flint + straw at the character's hand (hand at ~(161, 628)) */}
+          <path d="M 170 636 L 200 622" stroke="#6b7280" strokeWidth={10} strokeLinecap="round" />
+          <path d="M 150 644 Q 168 622 196 630" stroke="#b08d4a" strokeWidth={7} fill="none" />
           {t > 1.2 &&
             Array.from({length: 10}).map((_, k) => (
-              <circle key={k} cx={270 + Math.sin(k * 2.4) * (10 + k * 4)} cy={650 - k * 8 - t * 6} r={2.6} fill="#ffd76a" opacity={clamp01(1 - k * 0.08) * smooth(1.2, 2, t)} />
+              <circle key={k} cx={186 + Math.sin(k * 2.4) * (10 + k * 4)} cy={626 - k * 8 - t * 6} r={2.6} fill="#ffd76a" opacity={clamp01(1 - k * 0.08) * smooth(1.2, 2, t)} />
             ))}
-          {t > 2.6 && <path d={`M 270 660 Q ${262 - Math.sin(t * 7) * 5} 620 270 ${580 - Math.sin(t * 5) * 6} Q ${288 + Math.sin(t * 8) * 5} 620 270 660 Z`} fill="#f2a33c" />}
+          {t > 2.6 && <path d={`M 186 636 Q ${178 - Math.sin(t * 7) * 5} 596 186 ${556 - Math.sin(t * 5) * 6} Q ${204 + Math.sin(t * 8) * 5} 596 186 636 Z`} fill="#f2a33c" />}
         </g>
       );
       break;
@@ -431,15 +431,15 @@ const Scene: React.FC<{i: number}> = ({i}) => {
               <circle cx={200} cy={500} r={240} fill="#ffcf7a" opacity={0.28} />
             </g>
           )}
-          {/* torch */}
-          <g transform="translate(196 470)">
-            <path d="M 0 0 L -18 190" stroke="#5b4630" strokeWidth={9} strokeLinecap="round" />
-            <path d={`M 0 0 Q ${-10 - Math.sin(t * 7) * 4} -18 0 ${-36 - Math.sin(t * 5) * 5} Q ${12 + Math.sin(t * 8) * 4} -16 0 0 Z`} fill="#f2a33c" />
-            <path d={`M 0 -2 Q ${-5 - Math.sin(t * 9) * 2} -12 0 ${-22 - Math.sin(t * 6) * 4} Q ${6 + Math.sin(t * 7) * 2} -10 0 -2 Z`} fill="#ffd76a" />
+          {/* torch held in the raised hand: hand is at (155, 579) */}
+          <g transform="translate(155 579)">
+            <path d="M 0 8 L 4 110" stroke="#5b4630" strokeWidth={9} strokeLinecap="round" />
+            <path d={`M 2 6 Q ${-8 - Math.sin(t * 7) * 4} -12 2 ${-30 - Math.sin(t * 5) * 5} Q ${14 + Math.sin(t * 8) * 4} -10 2 6 Z`} fill="#f2a33c" />
+            <path d={`M 2 4 Q ${-3 - Math.sin(t * 9) * 2} -6 2 ${-16 - Math.sin(t * 6) * 4} Q ${8 + Math.sin(t * 7) * 2} -4 2 4 Z`} fill="#ffd76a" />
           </g>
           <Stick x={180} y={720} s={0.72} expr="determined" arm="up" look={1} />
           <Stick x={390} y={690} s={0.5} expr="scared" look={-1} tavi />
-          <Wolf x={470 - smooth(0, 3, t) * 40} y={700} s={0.9} facing={-1} opaque={0.9} />
+          <Wolf x={455 - smooth(0, 3, t) * 35} y={688} s={0.78} facing={-1} opaque={0.9} />
         </g>
       );
       break;
@@ -495,7 +495,7 @@ export const KoaFirstFire: React.FC<KoaProps> = () => {
           background: '#0b0d12',
           opacity:
             frame < TITLE
-              ? 1 - smooth(TITLE - 6, TITLE, frame)
+              ? smooth(TITLE - 8, TITLE, frame)
               : frame > TOTAL - 24
                 ? smooth(TOTAL - 24, TOTAL - 1, frame)
                 : 0,
